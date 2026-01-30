@@ -1,14 +1,14 @@
 package com.blinders.blinders.dto;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-@Data
-@NoArgsConstructor
+@Data 
+@NoArgsConstructor 
 @AllArgsConstructor
 public class LoginResponse {
+    
     private String token;
-    private UserResponse user;
+    private Long userId;
+    private String name;
+    private String role;
 }
-

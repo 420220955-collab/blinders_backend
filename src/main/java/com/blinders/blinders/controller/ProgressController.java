@@ -1,0 +1,54 @@
+package com.blinders.blinders.controller;
+
+import com.blinders.blinders.dto.ApiResponse;
+import com.blinders.blinders.entity.ExamAttempt;
+import com.blinders.blinders.entity.User;
+import com.blinders.blinders.entity.UserProgress;
+import com.blinders.blinders.repository.ExamAttemptRepository;
+import com.blinders.blinders.repository.UserProgressRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/progress")
+@RequiredArgsConstructor
+public class ProgressController {
+
+    private final UserProgressRepository userProgressRepository;
+    private final ExamAttemptRepository examAttemptRepository;
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getProgress(@AuthenticationPrincipal User user) {
+        List<UserProgress> completedLessons = userProgressRepository.findByUserIdAndCompletedTrue(user.getUserId());
+        List<ExamAttempt> examAttempts = examAttemptRepository.findByUserId(user.getUserId());
+
+        Map<String, Object> progress = new HashMap<>();
+        progress.put("currentLevel", user.getCurrentLevel());
+        progress.put("placementTestCompleted", user.getPlacementTestCompleted());
+        progress.put("completedLessonsCount", completedLessons.size());
+        progress.put("examAttempts", examAttempts);
+
+        return ResponseEntity.ok(new ApiResponse<>(true, "Progress retrieved", progress));
+    }
+
+    @GetMapping("/level/{levelId}")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getLevelProgress(
+            @PathVariable Long levelId,
+            @AuthenticationPrincipal User user) {
+
+        List<UserProgress> allProgress = userProgressRepository.findByUserId(user.getUserId());
+        List<ExamAttempt> levelAttempts = examAttemptRepository.findByUserIdAndLevelId(user.getUserId(), levelId);
+
+        Map<String, Object> progress = new HashMap<>();
+        progress.put("totalProgress", allProgress.size());
+        progress.put("examAttempts", levelAttempts);
+
+        return ResponseEntity.ok(new ApiResponse<>(true, "Level progress retrieved", progress));
+    }
+}
