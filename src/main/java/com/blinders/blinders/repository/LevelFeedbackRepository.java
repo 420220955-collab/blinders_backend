@@ -11,5 +11,5 @@ import java.util.Optional;
 public interface LevelFeedbackRepository extends JpaRepository<LevelFeedback, Long> {
     List<LevelFeedback> findByLevelId(Long levelId);
 
-    Optional<LevelFeedback> findByUserIdAndLevelId(Long userId, Long levelId);
+    Optional<LevelFeedback> findByUser_UserIdAndLevel_Id(Long userId, Long levelId);
 }

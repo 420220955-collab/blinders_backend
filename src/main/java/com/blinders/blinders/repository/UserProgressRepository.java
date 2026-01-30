@@ -9,9 +9,9 @@ import java.util.Optional;
 
 @Repository
 public interface UserProgressRepository extends JpaRepository<UserProgress, Long> {
-    List<UserProgress> findByUserId(Long userId);
+    List<UserProgress> findByUser_UserId(Long userId);
 
-    Optional<UserProgress> findByUserIdAndLessonId(Long userId, Long lessonId);
+    Optional<UserProgress> findByUser_UserIdAndLesson_Id(Long userId, Long lessonId);
 
-    List<UserProgress> findByUserIdAndCompletedTrue(Long userId);
+    List<UserProgress> findByUser_UserIdAndCompletedTrue(Long userId);
 }

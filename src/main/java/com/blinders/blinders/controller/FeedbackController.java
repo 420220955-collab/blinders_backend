@@ -31,7 +31,7 @@ public class FeedbackController {
         Level level = levelRepository.findById(levelId)
                 .orElseThrow(() -> new RuntimeException("Level not found"));
 
-        LevelFeedback feedback = feedbackRepository.findByUserIdAndLevelId(user.getUserId(), levelId)
+        LevelFeedback feedback = feedbackRepository.findByUser_UserIdAndLevel_Id(user.getUserId(), levelId)
                 .orElse(new LevelFeedback());
 
         feedback.setUser(user);

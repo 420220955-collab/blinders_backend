@@ -9,9 +9,9 @@ import java.util.List;
 
 @Repository
 public interface ExamAttemptRepository extends JpaRepository<ExamAttempt, Long> {
-    List<ExamAttempt> findByUserId(Long userId);
+    List<ExamAttempt> findByUser_UserId(Long userId);
 
-    List<ExamAttempt> findByUserIdAndLevelId(Long userId, Long levelId);
+    List<ExamAttempt> findByUser_UserIdAndLevel_Id(Long userId, Long levelId);
 
-    List<ExamAttempt> findByUserIdAndExamType(Long userId, ExamType examType);
+    List<ExamAttempt> findByUser_UserIdAndExamType(Long userId, ExamType examType);
 }

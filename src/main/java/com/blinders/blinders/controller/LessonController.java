@@ -49,7 +49,7 @@ public class LessonController {
                 .orElseThrow(() -> new RuntimeException("Lesson not found"));
 
         UserProgress progress = userProgressRepository
-                .findByUserIdAndLessonId(user.getUserId(), id)
+                .findByUser_UserIdAndLesson_Id(user.getUserId(), id)
                 .orElse(new UserProgress());
 
         progress.setUser(user);

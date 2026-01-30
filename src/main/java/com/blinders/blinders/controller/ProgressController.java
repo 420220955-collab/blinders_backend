@@ -25,8 +25,9 @@ public class ProgressController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<Map<String, Object>>> getProgress(@AuthenticationPrincipal User user) {
-        List<UserProgress> completedLessons = userProgressRepository.findByUserIdAndCompletedTrue(user.getUserId());
-        List<ExamAttempt> examAttempts = examAttemptRepository.findByUserId(user.getUserId());
+        List<UserProgress> completedLessons = userProgressRepository
+                .findByUser_UserIdAndCompletedTrue(user.getUserId());
+        List<ExamAttempt> examAttempts = examAttemptRepository.findByUser_UserId(user.getUserId());
 
         Map<String, Object> progress = new HashMap<>();
         progress.put("currentLevel", user.getCurrentLevel());
@@ -42,8 +43,8 @@ public class ProgressController {
             @PathVariable Long levelId,
             @AuthenticationPrincipal User user) {
 
-        List<UserProgress> allProgress = userProgressRepository.findByUserId(user.getUserId());
-        List<ExamAttempt> levelAttempts = examAttemptRepository.findByUserIdAndLevelId(user.getUserId(), levelId);
+        List<UserProgress> allProgress = userProgressRepository.findByUser_UserId(user.getUserId());
+        List<ExamAttempt> levelAttempts = examAttemptRepository.findByUser_UserIdAndLevel_Id(user.getUserId(), levelId);
 
         Map<String, Object> progress = new HashMap<>();
         progress.put("totalProgress", allProgress.size());

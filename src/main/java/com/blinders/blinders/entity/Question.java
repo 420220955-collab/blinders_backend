@@ -1,12 +1,11 @@
 package com.blinders.blinders.entity;
 
+import com.blinders.blinders.config.StringListConverter;
 import com.blinders.blinders.enums.QuestionType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.util.List;
 
@@ -24,8 +23,8 @@ public class Question {
     @Column(name = "text", nullable = false, columnDefinition = "TEXT")
     private String text;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "options", nullable = false, columnDefinition = "JSON")
+    @Convert(converter = StringListConverter.class)
+    @Column(name = "options", nullable = false, columnDefinition = "TEXT")
     private List<String> options;
 
     @Column(name = "correct_answer_index", nullable = false)
